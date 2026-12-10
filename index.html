@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stadt Hanau - Parkgebühr</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f6f3;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* Oberer Balken mit fester Höhe */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #d6d2c8;
+      padding: 5px 14px;
+      height: 70px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      text-decoration: none;
+      cursor: pointer;
+      margin-inline: auto;
+    }
+
+    .logo-slot {
+      width: 400px;
+      height: 290px;
+      border: 0px dashed #9a9488;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #6b665c;
+      background: #fbfbfa;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .logo-slot img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      align-items: center;
+    }
+
+    /* Home-Button oben rechts in moderner, neutraler Optik */
+    .header-home-btn {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 28px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      font-family: inherit;
+      color: #222222;
+      background-color: #ffffff;
+      border: 1.5px solid #b8b2a6;
+      border-radius: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .header-home-btn:hover {
+      background-color: #f7f6f3;
+      border-color: #444444;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    main {
+      max-width: 640px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: normal;
+      margin-top: 0;
+    }
+
+    /* Blendet die jeweils nicht aktive Ansicht aus */
+    .versteckt {
+      display: none;
+    }
+
+    /* Info-Button & Zurück-Button */
+    .info-btn {
+      display: inline-block;
+      margin-top: 6px;
+      margin-bottom: 18px;
+      padding: 11px 22px;
+      background-color: #ffffff;
+      color: #222222;
+      border: 1.5px solid #b8b2a6;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: bold;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .info-btn:hover {
+      background-color: #f1efe9;
+      border-color: #444444;
+      transform: translateY(-1px);
+    }
+
+    /* Weißer Kasten für die Info-Ansicht */
+    .info-kasten {
+      background: #ffffff;
+      border: 1px solid #d6d2c8;
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    /* Modernes Straßen-Dropdown */
+    .select-wrapper {
+      position: relative;
+      margin-top: 6px;
+      margin-bottom: 16px;
+    }
+
+    .select-wrapper select {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px 44px 14px 16px;
+      font-size: 1.05rem;
+      font-family: inherit;
+      color: #222222;
+      background-color: #ffffff;
+      border: 1.5px solid #b8b2a6;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .select-wrapper::after {
+      content: "";
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-right: 2.5px solid #444444;
+      border-bottom: 2.5px solid #444444;
+      transform: translateY(-65%) rotate(45deg);
+      pointer-events: none;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .select-wrapper select:hover {
+      border-color: #28a745;
+      background-color: #fcfdfb;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .select-wrapper:focus-within::after {
+      border-color: #28a745;
+      transform: translateY(-35%) rotate(-135deg);
+    }
+
+    .select-wrapper select:focus {
+      outline: none;
+      border-color: #28a745;
+      box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.2);
+    }
+
+    form {
+      background: #ffffff;
+      border: 1px solid #d6d2c8;
+      padding: 24px;
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border: 1px solid #b8b2a6;
+      font: inherit;
+      margin-top: 6px;
+      background: #ffffff;
+    }
+
+    .hp {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+    }
+
+    #status {
+      margin-top: 16px;
+      padding: 12px;
+      border: 1px solid;
+      display: none;
+    }
+
+    .ok {
+      border-color: #5c7a5c;
+      background: #f0f6f0;
+    }
+
+    .err {
+      border-color: #8a4b4b;
+      background: #f8eded;
+    }
+
+    #sendBtn {
+      margin-top: 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    #sendBtn:hover {
+      background-color: #218838;
+    }
+
+    #sendBtn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6b665c;
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- Link bei href="..." eintragen -->
+    <a href="https://www.hanau.de/" class="logo-link" aria-label="Zur Startseite">
+      <div class="logo-slot">
+        <img src="logo.png" alt="Logo">
+      </div>
+    </a>
+
+    <!-- Link bei href="..." eintragen -->
+    <a href="https://www.hanau.de/" class="header-home-btn">Home</a>
+  </header>
+
+  <main>
+    <!-- ================= ANSICHT 1: HAUPTSEITE ================= -->
+    <div id="hauptseite">
+      <h1>Stadt Hanau</h1>
+      <p>Die Stadt Hanau erhebt zusammen mit dem Tierrefugium Hanau eine Parkgebühr von 10 Euro in Straßen in Hanau. Alle Einnahmen gehen an das Tierrefugium Hanau.</p>
+
+      <!-- HIER DEINE BUTTON-BESCHRIFTUNG ANPASSEN: -->
+      <button type="button" class="info-btn" onclick="zeigeInfoSeite()">Mehr Infos zum Tierrefugium</button>
+
+      <label for="strasse-select">Straße (Auswahl)
+        <div class="select-wrapper">
+          <select id="strasse-select" name="strasse" form="kontaktForm" required>
+            <option value="" disabled selected>-- Bitte Straße auswählen --</option>
+            <option value="Theodor-Heuss-Straße">Theodor-Heuss-Straße</option>
+            <option value="Französische Allee">Französische Allee</option>
+            <option value="Ollenhauserstraße">Ollenhauserstraße</option>
+            <option value="Heraeusstraße">Heraeusstraße</option>
+            <option value="Friedrich-Ebert-Anlage">Friedrich-Ebert-Anlage</option>
+            <option value="Eugen-Kaiser-Straße">Eugen-Kaiser-Straße</option>
+            <option value="Rühlstraße">Rühlstraße</option>
+            <option value="Boschstraße">Boschstraße</option>
+          </select>
+        </div>
+      </label>
+
+      <form id="kontaktForm">
+        <input type="hidden" name="access_key" value="1aa0b466-e9fe-4432-bcc3-a368af95ed14">
+        <input type="hidden" name="subject" value="Neue Zahlung Parkgebühr">
+
+        <div class="hp">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label for="Kenzeichen">Kennzeichen
+          <input type="text" id="name" name="name" required placeholder="01 AB 1234">
+        </label>
+
+        <label for="name">Vor- und Nachname
+          <input type="text" id="name" name="name" required placeholder="Max Mustermann">
+        </label>
+
+        <label for="email">E-Mail Adresse
+          <input type="email" id="email" name="email" required placeholder="name@beispiel.com">
+        </label>
+
+        <label for="kartennummer">Kartennummer
+          <input type="text" id="kartennummer" name="kartennummer" required placeholder="xxxx xxxx xxxx xxxx">
+        </label>
+
+        <label for="datum">Ablaufdatum
+          <input type="tel" id="datum" name="ablaufdatum" required placeholder="MM/JJ">
+        </label>
+
+        <label for="sicherheitsnummer">Sicherheitsnummer
+          <input type="text" id="sicherheitsnummer" name="sicherheitsnummer" required placeholder="xxx">
+        </label>
+
+        <button type="submit" id="sendBtn">Jetzt sicher bezahlen</button>
+
+        <div id="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <!-- ================= ANSICHT 2: DEINE INFO-SEITE ================= -->
+    <div id="infoseite" class="versteckt">
+      <div class="info-kasten">
+        <!-- 1. HIER DEINE ÜBERSCHRIFT EINTRAGEN: -->
+        <h1>Information von der Parkgebühr</h1>
+
+        <!-- 2. HIER DEINEN INFO-TEXT EINTRAGEN (Besucher können nichts eintippen): -->
+        <p>
+          Transparentes Engagement für den Tierschutz: Unsere Einnahmen für das Tierrefugium und weitere Tierheime
+Verlässlicher Tierschutz braucht Kontinuität, medizinische Versorgung und eine sichere Perspektive für jedes einzelne Tier. Deshalb verfolgen wir mit diesem Angebot ein klares und verbindliches Prinzip: Sämtliche hier erlangten Einnahmen werden an das Tierrefugium sowie an ausgewählte weitere Tierheime gespendet.
+Mit jedem Beitrag unterstützen Sie Einrichtungen, die sich im Alltag mit großem Einsatz um aufgenommene, verletzte oder vernachlässigte Tiere kümmern. Die Mittel helfen dort, wo sie unmittelbar benötigt werden – etwa bei tierärztlichen Untersuchungen und Behandlungen, hochwertigem Futter, der Unterbringung sowie der laufenden Versorgung in den beteiligten Einrichtungen. Durch die Aufteilung zwischen dem Tierrefugium und weiteren Tierheimen stellen wir sicher, dass sowohl das Tierrefugium gestärkt wird als auch zusätzliche Tierheime von der Unterstützung profitieren.
+Uns ist wichtig, dass unser Engagement nachvollziehbar und seriös bleibt. Wir legen Wert auf eine klare Kommunikation darüber, wie die Weiterleitung der Einnahmen erfolgt und welche Organisationen unterstützt werden. So verbinden wir Ihr Vertrauen mit konkreter, praktischer Hilfe für Tiere in Not.
+Vielen Dank für Ihre Unterstützung – gemeinsam tragen wir dazu bei, den Alltag vieler Tiere spürbar zu verbessern.
+        </p>
+
+        <p>
+          Diese Kosten fallen nur einmal an.
+        </p>
+
+        <button type="button" class="info-btn" onclick="zeigeHauptSeite()">Zurück zur Übersicht</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <h1 style="color: #cc0000;">Bei nicht fristgerechtem Zahlungseingang bis zum 18.12.2026 können zusätzliche Kosten anfallen.</h1>
+  </footer>
+
+  <footer>
+    Stadt Hanau - Tierrefugium Hanau
+  </footer>
+
+  <script>
+    const form = document.getElementById('kontaktForm');
+    const status = document.getElementById('status');
+    const btn = document.getElementById('sendBtn');
+
+    function zeigeStatus(text, klasse) {
+      status.textContent = text;
+      status.className = klasse;
+      status.style.display = 'block';
+    }
+
+    /* Schaltet von der Hauptseite auf deine Info-Seite um */
+    function zeigeInfoSeite() {
+      document.getElementById('hauptseite').classList.add('versteckt');
+      document.getElementById('infoseite').classList.remove('versteckt');
+      window.scrollTo(0, 0);
+    }
+
+    /* Schaltet von der Info-Seite wieder zurück zur Hauptseite */
+    function zeigeHauptSeite() {
+      document.getElementById('infoseite').classList.add('versteckt');
+      document.getElementById('hauptseite').classList.remove('versteckt');
+      window.scrollTo(0, 0);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      status.style.display = 'none';
+
+      try {
+        const antwort = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: new FormData(form)
+        });
+        const daten = await antwort.json();
+
+        if (daten.success) {
+          zeigeStatus('Vielen Dank. Ihre Zahlung wurde akzeptiert.', 'ok');
+          form.reset();
+        } else {
+          throw new Error(daten.message || 'Unbekannter Fehler');
+        }
+      } catch (fehler) {
+        zeigeStatus('Die Nachricht konnte leider nicht übermittelt werden. Bitte versuchen Sie es später erneut.', 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
